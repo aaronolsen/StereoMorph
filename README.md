@@ -70,19 +70,19 @@ This function extracts all frames from the video into a sub-directory named “i
 Now that we have the calibration file for the DLT parameters and our stereo observations, we can digitize the images, using the digitizeImages() function. This function also takes a set of landmarks to be digitized. Let’s say we want the snout and caudal fin of individual fish so that we can estimate fish lengths later. We also need the calibration file that was made earlier. This calibration file contains the DLT parameters. The location of this file is provided to the function using the cal.file argument.
 
 ```
-digitizeImages(image.file = file.path(obs_dir, 'Images'), 
-               shapes.file = file.path(obs_dir, 'Shapes 2D'),
-               landmarks.ref = c('snout', 'caudal_fin'), 
-               cal.file = 'calibration.txt')
+digitizeImages(image.file = file.path(obs_dir, 'Images'),     # Location of the images that were extracted from video
+               cal.file = 'calibration.txt',                  # Name of the calibration file created by calibration procedure
+               landmarks.ref = c('snout', 'caudal_fin'),      # Vector of the landmark names that we want to digitize             
+               shapes.file = file.path(obs_dir, 'Shapes_2D')) # Location of the 2D shapes that will be stored
 ```
 
 Running this command will open the digitizing part of StereoMorph. Once you have digitized a number of frames, the 3D locations of the landmarks can be reconstructed, and put into the R workspace as shapes. This is done using the reconstructStereoSets() function.
 
 ```
-shapes <- reconstructStereoSets(shapes.2d = file.path(obs_dir, 'Shapes 2D'), 
-                      shapes.3d = file.path(obs_dir, 'Shapes 3D'),
-                      cal.file  = 'calibration.txt')
-
+shapes <- reconstructStereoSets(shapes.2d = file.path(obs_dir, 'Shapes 2D'), # Location of the 2D shapes stored by the digitizing software
+                      cal.file  = 'calibration.txt'                          # Name of the calibration file created by calibration procedure
+                      shapes.3d = file.path(obs_dir, 'Shapes 3D'))           # Location of the 3D shapes that will be stored
+                      
 ```
 
 ```
