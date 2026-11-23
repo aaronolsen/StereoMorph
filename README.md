@@ -47,7 +47,7 @@ calibrateCameras(img.dir = cal_dir,                   # name of the directory wi
                  nx = 8,                              # number of horizontal inner corners 
                  ny = 4,                              # number of vertical inner corners  
                  sq.size = "6.342 mm",                # square size, includes units
-                 num.aspects.read = 80                # number of aspects/frames checked for dectection of checkerboard
+                 num.aspects.read = 80,               # number of aspects/frames checked for dectection of checkerboard
                  cal.file = 'calibration.txt',        # name of the calibration file that will be output
                  undistort = TRUE, fit.min.break = 2, 
                  objective.min = 0.8, num.sample.est = 20,
