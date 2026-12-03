@@ -1,5 +1,5 @@
-calibrateCameras <- function(img.dir, sq.size, nx, ny, cal.file, corner.dir,
-	print.progress = TRUE, flip.view = FALSE, verify.dir = NULL, error.dir = NULL,
+calibrateCameras <- function(img.dir, sq.size, nx, ny, cal.file, corner.dir = 'calibration_corners',
+	print.progress = TRUE, flip.view = FALSE, verify.dir = 'calibration_verify', error.dir = 'calibration_errors',
 	min.views = 'max', exec.dir = NULL, undistort = FALSE, num.aspects.read = 'auto', 
 	num.sample.est = 'auto', num.sample.sets = 'auto', num.aspects.sample = 'auto', 
 	max.sample.optim = 30, nlm.calls.max = 20, fit.min.break = 1, objective.min = 1, 
@@ -436,8 +436,17 @@ calibrateCameras <- function(img.dir, sq.size, nx, ny, cal.file, corner.dir,
 					extractFrames(file=paste0(img.dir, '/', vid_fnames[i]), save.to=paste0(verify.dir, '/', img_sub_dir[i]),
 						frames=frame_nums, video.i=list('fps'=vid_fps[i], 'frames'=min_nframes), warn.min=NULL)
 					
-					# GET FILENAMES
-					save_to_names <- list.files(paste0(verify.dir, '/', img_sub_dir[i]))
+					# GET FILENAMES: 
+					# ALL WHEN FIRST PASS, READ CORNERS FROM FIRST PASS OTHERWISE. CHANGE BY JJP TO SPEED SBRUV UP
+					# THE ORIGINAL STEREOMORPH ALWAYS READ verify.dir from pass i (so the code in the "if" branch
+					if( i == 1){
+						save_to_names <- list.files(paste0(verify.dir, '/', img_sub_dir[i]))
+
+					} else {
+						filetype_verify <- rev(unlist(strsplit(list.files(paste0(verify.dir, '/',img_sub_dir[1]))[1],"\\.")))[1]	
+						save_to_names <- gsub("txt", filetype_verify, list.files(paste0(corner.dir, '/', img_sub_dir[1])))
+
+					}
 
 					for(j in 1:length(save_to_names)){
 
@@ -449,8 +458,8 @@ calibrateCameras <- function(img.dir, sq.size, nx, ny, cal.file, corner.dir,
 
 						# DETECT CORNERS IN IMAGES IN VERIFY DIRECTORY
 						image_fpath <- paste0(verify.dir, '/', img_sub_dir[i], '/', save_to_names[j])
-						findCheckerboardCorners(image.file=image_fpath, nx=nx, ny=ny, flip=flip, corner.file=corner_fpath, 
-							sub.pix.win.min=23, verify.file=image_fpath, print.progress=FALSE)
+						try(findCheckerboardCorners(image.file=image_fpath, nx=nx, ny=ny, flip=flip, corner.file=corner_fpath, 
+							sub.pix.win.min=23, verify.file=image_fpath, print.progress=FALSE), silent = T)
 					}
 
 				}else{
@@ -635,7 +644,7 @@ calibrateCameras <- function(img.dir, sq.size, nx, ny, cal.file, corner.dir,
 				#findHo <- findHomography(cal_corners[, , !is.na(cal_corners[1, 1, , view]), view], nx=nx)
 
 				# UNDISTORT CORNERS USED IN UNDISTORTION SAMPLE
-				coor_2d_u <- undistort(cal_corners[, , undist_sample_nona, view], image.size=img_size[view, ],
+				coor_2d_u <- undistort(cal_corners[, , undist_sample_nona, view], image_size=img_size[view, ],
 					center=undistort_params[view, 1:2], k=undistort_params[view, 3:5], p=undistort_params[view, 6:7])
 				#coor_2d_u <- undistort(cal_corners[, , !is.na(cal_corners[1, 1, , view]), view], image.size=img_size[view, ],
 				#	center=undistort_params[view, 1:2], k=undistort_params[view, 3:5], p=undistort_params[view, 6:7])
@@ -656,7 +665,7 @@ calibrateCameras <- function(img.dir, sq.size, nx, ny, cal.file, corner.dir,
 
 		# UNDISTORT ALL CORNERS
 		for(view in 1:num_views) cal_corners[, , , view] <- undistort(cal_corners[, , , view], 
-			image.size=img_size[view, ], center=undistort_params[view, 1:2], 
+			image_size=img_size[view, ], center=undistort_params[view, 1:2], 
 			k=undistort_params[view, 3:5], p=undistort_params[view, 6:7])
 
 	}else{

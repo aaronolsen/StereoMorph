@@ -21,34 +21,8 @@ This function is called by \code{\link{unifyLandmarks}} to align landmark sets a
 }
 \value{\code{m2} after alignment.}
 \references{
-Rohlf, F.J. (1990) "Chapter 10. Rotational fit (Procrustes) Methods." \emph{Proceedings of the Michigan Morphometrics Workshop}. Ed. F. James Rohlf and Fred L. Bookstein. The University of Michigan Museum of Zoology, 1990. 227--236. \href{http://deepblue.lib.umich.edu/handle/2027.42/49535}{Info page at lib.umich.edu}
+Rohlf, F.J. (1990) "Chapter 10. Rotational fit (Procrustes) Methods." \emph{Proceedings of the Michigan Morphometrics Workshop}. Ed. F. James Rohlf and Fred L. Bookstein. The University of Michigan Museum of Zoology, 1990. 227--236.
 }
 \author{Annat Haber, Aaron Olsen}
 \note{Modified from \code{unifyVD()} by Annat Haber.}
 \seealso{\code{\link{unifyLandmarks}}}
-\examples{
-## MAKE MATRIX OF 3D POINTS
-m1 <- matrix(c(0,0,0, 1,3,2, 4,2,1, 5,5,3, 1,4,2, 3,6,4), nrow=6, ncol=3)
-
-## COPY TO M2
-m2 <- m1
-
-## MAKE MISSING POINT IN M1
-## ALTHOUGH NOT USED IN THE ALIGNMENT THE CORRESPONDING POINT
-##  IN M2 IS STILL RETURNED AFTER ALIGNMENT
-m1[3, ] <- NA
-
-## CENTER M2 ABOUT CE
-m2 <- m2 \%*\% rotationMatrixZYX_SM(pi/6, -pi/3, pi/8)
-
-## TRANSLATE M2
-m2 <- m2 + matrix(c(2,3,4), nrow=6, ncol=3, byrow=TRUE)
-
-## ALIGN M2 TO M1
-m3 <- findOptimalPointAlignment(m1, m2)
-
-## NOTE THAT RETURNED MATRIX IS IDENTICAL TO M1
-## OF COURSE REAL WORLD DATA WILL HAVE SOME ERROR
-m1
-m3
-}

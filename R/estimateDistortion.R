@@ -8,19 +8,19 @@ estimateDistortion <- function(undistort.params, img.size){
 		rep(seq(0,img.size[2],length=nx), ny))
 	
 	# Undistort using undistortion parameters
-	u_corners <- undistort(d_corners, image.size=img.size, center=undistort.params[c('cx', 'cy')], 
+	u_corners <- undistort(d_corners, image_size=img.size, center=undistort.params[c('cx', 'cy')], 
 		k=undistort.params[c('k1', 'k2', 'k3')], p=undistort.params[c('p1', 'p2')])
 
 	# Try different starting parameters
 	p_start <- list(
 		rep(0, 5),
-		c(0.1, NA, NA, NA, NA),
-		c(0.1, 0.01, NA, NA, NA),
-		c(0.14, 0.006, 0.002, NA, NA),
-		c(0.1, 0.01, 1e-5, NA, NA),
+		c(0.1, NA, NA),
+		c(0.1, 0.01, NA),
+		c(0.14, 0.006, 0.002),
+		c(0.1, 0.01, 1e-5),
 		#c(0.1, 0.01, 1e-5, -1e-5, -0.1),
-		c(0.01, -0.001, 1e-5, NA, NA),
-		c(0.01, 0.1, -1e-5, NA, NA)
+		c(0.01, -0.001, 1e-5),
+		c(0.01, 0.1, -1e-5)
 	)
 	
 	# Save with each try
@@ -53,6 +53,7 @@ estimateDistortion <- function(undistort.params, img.size){
 	
 	# Get parameter from run with the lowest error (including no distortion case)
 	p <- par[[which.min(objectives)]]
+        p <- c(p, rep(NA, 7- length(p)))
 	
 	# Add names to parameters
 	names(p) <- c('cx', 'cy', 'k1', 'k2', 'k3', 'p1', 'p2')
@@ -60,7 +61,7 @@ estimateDistortion <- function(undistort.params, img.size){
 	return(p)
 	
 	# Check distortion parameters against original distorted corners
-	#rd_corners <- undistort(u_corners, image.size=img.size, center=c(p[1], p[2]), 
+	#rd_corners <- undistort(u_corners, image_size=img.size, center=c(p[1], p[2]), 
 	#	k=c(p[3], p[4], p[5]), p=c(p[6], p[7]))
 
 	#errors <- sqrt(rowSums((d_corners - rd_corners)^2))

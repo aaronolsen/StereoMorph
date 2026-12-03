@@ -111,10 +111,11 @@ reconstructStereoSets <- function(shapes.2d, shapes.3d, cal.file,
 		return(NULL)
 	}
 	
-	# GET CALIBRATION COEFFICIENTS
+	# GET CALIBRATION COEFFICIENTS AND UNITS
 	if(!file.exists(cal.file)) stop(paste0("The calibration file ('", cal.file, "') was not found."))
 	cal_list <- XML4R2list(cal.file)$calibration
 	cal_coeff <- cal_list$cal.coeff
+	cal_unit <- strsplit(cal_list$sq.size, "\\ ")[[1]][2]
 	
 	# IF NO COLUMN NAMES, USE 2D DIRECTORY NAMES
 	if(is.null(colnames(cal_coeff))) colnames(cal_coeff) <- names(files_2d)
@@ -419,7 +420,8 @@ reconstructStereoSets <- function(shapes.2d, shapes.3d, cal.file,
 				list('shapes'=
 					list(
 						'landmarks'=lm_mat,
-						'curves'=curves_r
+						'curves'=curves_r,
+						'unit'=cal_unit
 					)
 				), file=shapes_3d_fpath[i])
 		}
@@ -430,5 +432,5 @@ reconstructStereoSets <- function(shapes.2d, shapes.3d, cal.file,
 	#)
 	#class(rlist) <- 'reconstructStereoSets'
 	
-	return(NULL)
+	return(readShapes(shapes.3d))
 }

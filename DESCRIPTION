@@ -1,14 +1,20 @@
-Package: StereoMorph
-Date: 2022-05-24
-Title: Stereo Camera Calibration and Reconstruction
-Description: Functions for the collection of 3D points and curves using a stereo camera setup.
-Version: 1.6.6
+Package: SBRUV
+Date: 2026-06-30
+Title: Stereo Camera Calibration and Reconstruction for StereoBRUV Practical
+Description: Tools for stereo camera calibration and
+    3D reconstruction in StereoBRUV applications. It is based on the
+    StereoMorph package, with bug fixes, performance improvements, and
+    additional convenience functions. The original functionality was
+    developed in the StereoMorph package by Aaron Olsen.
+Version: 1.1.2
 Depends: R (>= 2.11.0)
 Imports: grDevices, graphics, stats, utils, bezier (>= 1.1), grid, rjson, shiny (>= 0.13.0), Rcpp (>= 0.9.9), jpeg, tiff, png, svgViewR (>= 1.0.1), MASS
 LinkingTo: Rcpp
 Suggests: rgl
-Author: Aaron Olsen, Annat Haber
-Maintainer: Aaron Olsen <aarolsen@gmail.com>
+Authors@R: c(person(given = "Aaron", family = "Olsen", role = "aut"),
+    person(given = "Annat", family = "Haber", role = "aut"),
+    person(given = c("Jan Jaap"), family = "Poos", role = c("aut", "cre"), email = "janjaap.poos@gmail.com"))
 Repository: CRAN
-URL: https://aaronolsen.github.io/software/stereomorph.html
+Encoding: UTF-8
 License: CC BY-SA 4.0
+RoxygenNote: 7.3.2
